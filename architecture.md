@@ -4,17 +4,15 @@ https://developer.android.com/topic/architecture<br>
 ## 実装メモ
 - API KEYなどの秘匿情報は、 `local.properties`で管理する運用にしています。
 - ui layer
-  - ComposeのPreviewを行いやすくするために、StatelessなComposableを作成しています。
+  - Android View(Xml)のPreviewを行いやすくするためにtools属性を活用しています。
   - シンプルなロジックであればViewModelで直接Repositoryを呼び出します。
   - エラーハンドリング(try catch)はViewModelで行います。
   - [Threading](https://developer.android.com/jetpack/guide/ui-layer#threading-concurrency)
-  - ViewModel はStateHolderに該当します。シンプルな画面であれば、ViewModelなしで、`androidx.compose.runtime.saveable.rememberSaveable`を使う手もありかもしれない。
 
 - domain layer
-  - Android APIに依存しない、Pure Kotlinで実装する運用にしています。
   - [Threading](https://developer.android.com/jetpack/guide/domain-layer#threading)
   - Usecaseは、Dispatchersに(Default Thread)を使う運用にします。
-  - Model(Serialize)はこのレイヤで持つ. Parseable使うとAndroid APIに依存しちゃうけど、どっちがいいか..。
+  - Domain Model(Serialize or Parcelable)はこのレイヤで持つ. Parseable使うとAndroid APIに依存しちゃうけど、どっちがいいか..。
   - ViewModelで同じロジックを作成したり、複数のRepositoryを呼び出してViewModelの処理が肥大化する場合はXXXUseCaseクラスを作成し処理を切り分ける運用にする。
     - https://www.youtube.com/watch?v=gIhjCh3U88I
 

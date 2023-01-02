@@ -10,7 +10,6 @@ https://developer.android.com/topic/architecture<br>
   - [Threading](https://developer.android.com/jetpack/guide/ui-layer#threading-concurrency)
 
 - domain layer
-  - Pure Kotlin / Java
   - [Threading](https://developer.android.com/jetpack/guide/domain-layer#threading)
   - Usecaseは、Dispatchersに(Default Thread)を使う運用にします。
   - Domain Model(Serialize or Parseable)はこのレイヤで持つ. Parseable使うとAndroid APIに依存しちゃうけど、どっちがいいか..。
